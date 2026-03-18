@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BinCode</title>
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- в•ђв•ђв•ђ Header в•ђв•ђв•ђ -->
+    <header class="header">
+      <div class="header-top">
+        <div class="logo">
+          <div class="logo-icon">B</div>
+          <span class="logo-text">BinCode</span>
+        </div>
+        <div class="header-actions">
+          <button id="newChatBtn" class="btn btn-icon btn-ghost" data-tooltip="New chat">вњЁ</button>
+          <button id="refreshBtn" class="btn btn-icon btn-ghost" data-tooltip="Refresh models">рџ”„</button>
+        </div>
+      </div>
+      
+      <nav class="tabs">
+        <button id="tabChat" class="tab active">
+          <span class="tab-icon">рџ’¬</span>
+          <span>Chat</span>
+        </button>
+        <button id="tabAgents" class="tab">
+          <span class="tab-icon">рџ¤–</span>
+          <span>Agents</span>
+        </button>
+        <button id="tabMcp" class="tab">
+          <span class="tab-icon">рџ”Њ</span>
+          <span>MCP</span>
+        </button>
+        <button id="tabSettings" class="tab">
+          <span class="tab-icon">вљ™пёЏ</span>
+          <span>Settings</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- в•ђв•ђв•ђ Chat View в•ђв•ђв•ђ -->
+    <section id="viewChat" class="view">
+      <!-- Toolbar -->
+      <div class="composer-toolbar">
+        <select id="modelSelect" class="select"></select>
+        <select id="modeSelect" class="select">
+          <option value="auto">рџ¤– Auto</option>
+          <option value="ask">рџ’¬ Ask</option>
+          <option value="code">рџ”§ Code</option>
+          <option value="architect">рџЏ—пёЏ Architect</option>
+          <option value="vision">рџ‘ЃпёЏ Vision</option>
+        </select>
+        <button id="attachBtn" class="btn btn-icon" data-tooltip="Attach file or image">рџ“Ћ</button>
+      </div>
+
+      <!-- Messages -->
+      <main id="messages" class="messages"></main>
+
+      <!-- Agents Panel (inline in chat) -->
+      <div id="agentsContainer" class="agents-container hidden"></div>
+
+      <!-- Trace Box -->
+      <div id="traceBox" class="trace-box"></div>
+
+      <!-- Composer -->
+      <footer class="composer">
+        <div class="status-bar">
+          <div class="status-indicator">
+            <div id="statusDot" class="status-dot"></div>
+            <span id="statusText">Ready</span>
+          </div>
+        </div>
+        <div id="attachmentBar" class="attachment-bar hidden"></div>
+        <div class="composer-input-wrapper">
+          <textarea 
+            id="composerInput" 
+            class="composer-input" 
+            placeholder="Type your message... (Shift+Enter for new line)"
+            rows="1"
+          ></textarea>
+          <button id="sendBtn" class="composer-send" data-tooltip="Send message">
+            в–¶
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- в•ђв•ђв•ђ Agents View в•ђв•ђв•ђ -->
+    <section id="viewAgents" class="view hidden">
+      <div class="settings">
+        <div class="settings-section">
+          <div class="settings-title">Active Agents</div>
+          <div id="agentsListFull" class="agents-container"></div>
+          <div id="agentsEmpty" class="empty-state">
+            <div class="empty-icon">рџ¤–</div>
+            <div class="empty-title">No active agents</div>
+            <div class="empty-desc">Sub-agents will appear here when spawned</div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-title">Agent Configuration</div>
+          <div class="settings-grid">
+            <div class="settings-row">
+              <label class="settings-label">Max concurrent agents</label>
+              <input id="maxAgentsInput" type="number" class="input" min="1" max="3" value="3" />
+            </div>
+            <div class="settings-row">
+              <label class="settings-label">Auto-spawn</label>
+              <label class="toggle">
+                <input id="autoSpawnToggle" type="checkbox" class="toggle-input" checked />
+                <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                <span class="toggle-label">Allow automatic sub-agents</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- в•ђв•ђв•ђ MCP View в•ђв•ђв•ђ -->
+    <section id="viewMcp" class="view hidden">
+      <div class="settings">
+        <div class="settings-section">
+          <div class="settings-title">MCP Servers</div>
+          <div id="mcpServers" class="sessions-list">
+            <div class="empty-state">
+              <div class="empty-icon">рџ”Њ</div>
+              <div class="empty-title">No MCP servers</div>
+              <div class="empty-desc">Configure servers in .bincode/config.json</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-title">Available Tools</div>
+          <div id="mcpTools" class="sessions-list">
+            <div class="empty-state">
+              <div class="empty-icon">рџ”§</div>
+              <div class="empty-title">No tools discovered</div>
+              <div class="empty-desc">Connect to a server to see available tools</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- в•ђв•ђв•ђ Settings View в•ђв•ђв•ђ -->
+    <section id="viewSettings" class="view hidden">
+      <div class="settings">
+        <!-- Model Settings -->
+        <div class="settings-section">
+          <div class="settings-title">Model</div>
+          <div class="settings-grid">
+            <div class="settings-row">
+              <label class="settings-label">Vision model</label>
+              <select id="visionModelSelect" class="select"></select>
+            </div>
+            <div class="settings-row">
+              <label class="settings-label">Reasoning level</label>
+              <select id="reasoningSelect" class="select">
+                <option value="none">None</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <label class="settings-label">Summary mode</label>
+              <select id="summarySelect" class="select">
+                <option value="auto">Auto</option>
+                <option value="none">None</option>
+                <option value="brief">Brief</option>
+                <option value="detailed">Detailed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rate Limiting -->
+        <div class="settings-section">
+          <div class="settings-title">Rate Limiting</div>
+          <div class="settings-grid">
+            <div class="settings-row full">
+              <label class="settings-label">Max requests per minute (all keys)</label>
+              <input id="maxRpmInput" type="number" class="input" min="1" max="300" value="9" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Toggles -->
+        <div class="settings-section">
+          <div class="settings-title">Features</div>
+          <div class="settings-grid">
+            <div class="settings-row">
+              <label class="toggle">
+                <input id="streamToggle" type="checkbox" class="toggle-input" checked />
+                <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                <span class="toggle-label">Streaming responses</span>
+              </label>
+            </div>
+            <div class="settings-row">
+              <label class="toggle">
+                <input id="webSearchToggle" type="checkbox" class="toggle-input" checked />
+                <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                <span class="toggle-label">Web search</span>
+              </label>
+            </div>
+            <div class="settings-row">
+              <label class="toggle">
+                <input id="autoSwitchToggle" type="checkbox" class="toggle-input" checked />
+                <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                <span class="toggle-label">Auto switch mode</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sessions -->
+        <div class="settings-section">
+          <div class="settings-title">Saved Sessions</div>
+          <div id="sessionsContainer" class="sessions-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

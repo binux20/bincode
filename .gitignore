@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+bincode.egg-info/
+*.egg
+dist/
+build/
+
+# Environment
+.env
+.env.*
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Bincode runtime data (personal config, secrets, sessions)
+.bincode/
+.bincode_write_probe
+.tmp/
+sessions/
+debug.log
+config.json
+
+# Test artifacts
+.pytest_cache/
+
+# Sandbox / test runs (not part of the project)
+sandbox-agent/
+
+# VS Code extension build artifacts
+*.vsix
+node_modules/
+out/
+vscode-bincode/node_modules/
+vscode-bincode/out/
+vscode-bincode/*.vsix
+vscode-bincode/REDESIGN.md
+
+# OS
+Thumbs.db
+.DS_Store
+Desktop.ini

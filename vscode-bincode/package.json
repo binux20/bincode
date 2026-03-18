@@ -1,0 +1,243 @@
+{
+    "name":  "bincode-vscode",
+    "displayName":  "BinCode",
+    "description":  "AI coding assistant with multi-agent orchestration, MCP support, and smart rate limiting",
+    "version": "2.0.5",
+    "publisher":  "bincode",
+    "engines":  {
+                    "vscode":  "^1.88.0"
+                },
+    "categories":  [
+                       "Machine Learning",
+                       "Programming Languages",
+                       "Other"
+                   ],
+    "keywords":  [
+                     "ai",
+                     "assistant",
+                     "coding",
+                     "agent",
+                     "mcp",
+                     "claude",
+                     "gpt",
+                     "multi-agent"
+                 ],
+    "main":  "./out/extension.js",
+    "contributes":  {
+                        "commands":  [
+                                         {
+                                             "command":  "bincode.openChat",
+                                             "title":  "BinCode: Open Chat",
+                                             "icon":  "$(comment-discussion)"
+                                         },
+                                         {
+                                             "command":  "bincode.newChat",
+                                             "title":  "BinCode: New Chat",
+                                             "icon":  "$(add)"
+                                         },
+                                         {
+                                             "command":  "bincode.refreshModels",
+                                             "title":  "BinCode: Refresh Models",
+                                             "icon":  "$(refresh)"
+                                         },
+                                         {
+                                             "command":  "bincode.pickModel",
+                                             "title":  "BinCode: Pick Model",
+                                             "icon":  "$(list-selection)"
+                                         },
+                                         {
+                                             "command":  "bincode.clearChat",
+                                             "title":  "BinCode: Clear Chat",
+                                             "icon":  "$(clear-all)"
+                                         },
+                                         {
+                                             "command":  "bincode.toggleMode",
+                                             "title":  "BinCode: Toggle Mode",
+                                             "icon":  "$(symbol-method)"
+                                         },
+                                         {
+                                             "command":  "bincode.showAgents",
+                                             "title":  "BinCode: Show Active Agents",
+                                             "icon":  "$(organization)"
+                                         },
+                                         {
+                                             "command":  "bincode.connectMCP",
+                                             "title":  "BinCode: Connect MCP Server",
+                                             "icon":  "$(plug)"
+                                         },
+                                         {
+                                             "command":  "bincode.setOnlysqKeys",
+                                             "title":  "BinCode: Set OnlySQ API Keys",
+                                             "icon":  "$(key)"
+                                         },
+                                         {
+                                             "command":  "bincode.pickProvider",
+                                             "title":  "BinCode: Switch Provider",
+                                             "icon":  "$(server)"
+                                         },
+                                         {
+                                             "command":  "bincode.setApiKey",
+                                             "title":  "BinCode: Set API Key (Active Provider)",
+                                             "icon":  "$(key)"
+                                         }
+                                     ],
+                        "viewsContainers":  {
+                                                "activitybar":  [
+                                                                    {
+                                                                        "id":  "bincode",
+                                                                        "title":  "BinCode",
+                                                                        "icon":  "media/bincode.svg"
+                                                                    }
+                                                                ]
+                                            },
+                        "views":  {
+                                      "bincode":  [
+                                                      {
+                                                          "id":  "bincode.chatView",
+                                                          "name":  "Chat",
+                                                          "type":  "webview"
+                                                      }
+                                                  ]
+                                  },
+                        "configuration":  {
+                                              "title":  "BinCode",
+                                              "properties":  {
+                                                                 "bincode.maxRpmTotal":  {
+                                                                                             "type":  "number",
+                                                                                             "default":  9,
+                                                                                             "minimum":  1,
+                                                                                             "maximum":  300,
+                                                                                             "description":  "Maximum requests per minute across all API keys"
+                                                                                         },
+                                                                 "bincode.maxConcurrentAgents":  {
+                                                                                                     "type":  "number",
+                                                                                                     "default":  3,
+                                                                                                     "minimum":  1,
+                                                                                                     "maximum":  10,
+                                                                                                     "description":  "Maximum number of concurrent sub-agents"
+                                                                                                 },
+                                                                 "bincode.defaultMode":  {
+                                                                                             "type":  "string",
+                                                                                             "enum":  [
+                                                                                                          "auto",
+                                                                                                          "ask",
+                                                                                                          "code",
+                                                                                                          "architect",
+                                                                                                          "vision"
+                                                                                                      ],
+                                                                                             "default":  "auto",
+                                                                                             "description":  "Default agent mode"
+                                                                                         },
+                                                                 "bincode.streamingEnabled":  {
+                                                                                                  "type":  "boolean",
+                                                                                                  "default":  true,
+                                                                                                  "description":  "Enable streaming responses"
+                                                                                              },
+                                                                 "bincode.webSearchEnabled":  {
+                                                                                                  "type":  "boolean",
+                                                                                                  "default":  true,
+                                                                                                  "description":  "Enable web search capability"
+                                                                                              },
+                                                                 "bincode.autoModeSwitch":  {
+                                                                                                "type":  "boolean",
+                                                                                                "default":  true,
+                                                                                                "description":  "Automatically switch mode based on task"
+                                                                                            },
+                                                                 "bincode.reasoningLevel":  {
+                                                                                                "type":  "string",
+                                                                                                "enum":  [
+                                                                                                             "none",
+                                                                                                             "low",
+                                                                                                             "medium",
+                                                                                                             "high"
+                                                                                                         ],
+                                                                                                "default":  "medium",
+                                                                                                "description":  "Level of reasoning/thinking in responses"
+                                                                                            },
+                                                                 "bincode.showTraces":  {
+                                                                                            "type":  "boolean",
+                                                                                            "default":  true,
+                                                                                            "description":  "Show agent action traces"
+                                                                                        },
+                                                                 "bincode.mcp.autoConnect":  {
+                                                                                                 "type":  "boolean",
+                                                                                                 "default":  false,
+                                                                                                 "description":  "Automatically connect to MCP servers on startup"
+                                                                                             },
+                                                                 "bincode.policy.requireConfirmation":  {
+                                                                                                            "type":  "boolean",
+                                                                                                            "default":  true,
+                                                                                                            "description":  "Require confirmation for sensitive actions"
+                                                                                                        },
+                                                                 "bincode.onlysqApiKey":  {
+                                                                                              "type":  "string",
+                                                                                              "default":  "",
+                                                                                              "description":  "Primary OnlySQ API key for VS Code extension"
+                                                                                          },
+                                                                 "bincode.onlysqApiKeys":  {
+                                                                                               "type":  "array",
+                                                                                               "items":  {
+                                                                                                             "type":  "string"
+                                                                                                         },
+                                                                                               "default":  [
+
+                                                                                                           ],
+                                                                                               "description":  "Fallback list of OnlySQ API keys for VS Code extension"
+                                                                                           },
+                                                                 "bincode.onlysqBaseUrl":  {
+                                                                                               "type":  "string",
+                                                                                               "default":  "https://api.onlysq.ru/ai/openai",
+                                                                                               "description":  "OnlySQ OpenAI-compatible base URL"
+                                                                                           }
+                                                             }
+                                          },
+                        "menus":  {
+                                      "view/title":  [
+                                                         {
+                                                             "command":  "bincode.newChat",
+                                                             "when":  "view == bincode.chatView",
+                                                             "group":  "navigation"
+                                                         },
+                                                         {
+                                                             "command":  "bincode.refreshModels",
+                                                             "when":  "view == bincode.chatView",
+                                                             "group":  "navigation"
+                                                         }
+                                                     ]
+                                  },
+                        "keybindings":  [
+                                            {
+                                                "command":  "bincode.openChat",
+                                                "key":  "ctrl+shift+b",
+                                                "mac":  "cmd+shift+b"
+                                            },
+                                            {
+                                                "command":  "bincode.newChat",
+                                                "key":  "ctrl+shift+n",
+                                                "mac":  "cmd+shift+n",
+                                                "when":  "view == bincode.chatView"
+                                            }
+                                        ]
+                    },
+    "scripts":  {
+                    "compile":  "tsc -p ./",
+                    "watch":  "tsc -watch -p ./",
+                    "lint":  "eslint src --ext ts",
+                    "build":  "npm run compile",
+                    "package":  "vsce package"
+                },
+    "devDependencies":  {
+                            "@types/node":  "^20.11.30",
+                            "@types/vscode":  "^1.88.0",
+                            "@typescript-eslint/eslint-plugin":  "^7.0.0",
+                            "@typescript-eslint/parser":  "^7.0.0",
+                            "eslint":  "^8.57.0",
+                            "typescript":  "^5.4.5"
+                        },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/bincode/bincode-vscode"
+                   },
+    "license":  "MIT"
+}
+
